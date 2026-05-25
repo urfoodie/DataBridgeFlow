@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第三方平台运营管理 SOP</title>
+
+  <style>
+    .interactive-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 14px;
+      color: #374151;
+      font-weight: bold;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .mail-preview {
+      margin-top: 24px;
+      background: #111827;
+      color: white;
+      border-radius: 20px;
+      padding: 24px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      padding: 30px;
+      color: #111827;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+
+    p {
+      color: #6b7280;
+      line-height: 1.8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .list li {
+      list-style: none;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .flow {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      align-items: center;
+    }
+
+    .step {
+      min-width: 240px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 20px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .arrow {
+      font-size: 30px;
+      color: #9ca3af;
+    }
+
+    .dark {
+      background: #111827;
+      color: white;
+    }
+
+    .dark p {
+      color: #d1d5db;
+    }
+
+    button {
+      background: black;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .template {
+      background: #f3f4f6;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .rule-box {
+      background: rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h1>第三方平台运营管理 SOP</h1>
+    <p>平台事务、数据对接、CA、费用、邮寄与账号管理统一流程</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>A. 平台事务管理</h2>
+      <ul class="list">
+        <li>平台申请</li>
+        <li>CA申请 / 续费</li>
+        <li>协议与费用</li>
+        <li>邮寄与盖章</li>
+        <li>平台账号管理</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>B. 平台数据对接</h2>
+      <ul class="list">
+        <li>SKU上传</li>
+        <li>品牌折扣维护</li>
+        <li>数据同步</li>
+        <li>IT接口对接</li>
+        <li>平台数据更新</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>平台事务流程图</h2>
+
+    <div class="flow">
+      <div class="step">销售发起申请</div>
+      <div class="arrow">→</div>
+      <div class="step">材料整理（销售）</div>
+      <div class="arrow">→</div>
+      <div class="step">邮件发起（销售）</div>
+      <div class="arrow">→</div>
+      <div class="step">信息审核（执行人）</div>
+      <div class="arrow">→</div>
+      <div class="step">商务盖章</div>
+      <div class="arrow">→</div>
+      <div class="step">平台注册</div>
+      <div class="arrow">→</div>
+      <div class="step">费用申请</div>
+      <div class="arrow">→</div>
+      <div class="step">财务付款</div>
+      <div class="arrow">→</div>
+      <div class="step">台账更新</div>
+      <div class="arrow">→</div>
+      <div class="step">邮寄 / 回传</div>
+      <div class="arrow">→</div>
+      <div class="step">完成归档</div>
+    </div>
+  </div>
+
+  <div class="card dark">
+    <h2>核心规则</h2>
+
+    <div class="grid">
+      <div class="rule-box">
+        <h3>统一入口</h3>
+        <p>销售邮件发起</p>
+      </div>
+
+      <div class="rule-box">
+        <h3>统一留痕</h3>
+        <p>邮件 + 台账记录</p>
+      </div>
+
+      <div class="rule-box">
+        <h3>权限控制</h3>
+        <p>CA与高权限集中管理</p>
+      </div>
+
+      <div class="rule-box">
+        <h3>目标</h3>
+        <p>减少个人依赖</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>数据对接流程图</h2>
+
+    <div class="flow">
+      <div class="step">销售提交需求</div>
+      <div class="arrow">→</div>
+      <div class="step">陈梅审核</div>
+      <div class="arrow">→</div>
+      <div class="step">客户调研与销售数据收集</div>
+      <div class="arrow">→</div>
+      <div class="step">品牌与折扣审批</div>
+      <div class="arrow">→</div>
+      <div class="step">二次确认</div>
+      <div class="arrow">→</div>
+      <div class="step">数据上传</div>
+      <div class="arrow">→</div>
+      <div class="step">完成邮件通知</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2>邮件收件规则</h2>
+
+      <div class="template">
+平台事务邮件
+
+收件人：执行人
+抄送：jyj@titansci.com；wangm@titansci.com
+      </div>
+
+      <div class="template">
+数据对接邮件
+
+仪器：楼兰兰 <lll@titansci.com>
+耗材：陈梅 <cm@titansci.com>
+试剂：穆艺璇、何锡令、赵远利、靳金萍
+统一抄送：wangm@titansci.com；jyj@titansci.com
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>邮件模板生成器</h2>
+
+      <div class="interactive-form">
+
+        <div class="field">
+          <label>流程类型</label>
+          <select id="flowType" onchange="switchFlowType()">
+            <option value="B">B. 平台数据对接</option>
+            <option value="A">A. 平台事务管理</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>申请用途</label>
+          <textarea id="purpose"></textarea>
+        </div>
+
+        <div class="field">
+          <label>平台全称</label>
+          <input id="platformName" />
+        </div>
+
+        <div class="field">
+          <label>平台网址</label>
+          <input id="platformUrl" />
+        </div>
+
+        <div class="field">
+          <label>平台账号</label>
+          <input id="platformAccount" />
+        </div>
+
+        <div class="field">
+          <label>品类（可多选）</label>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px;">
+            <label><input type="checkbox" name="category" value="耗材" onchange="updateReceivers()" checked /> 耗材</label>
+            <label><input type="checkbox" name="category" value="仪器" onchange="updateReceivers()" /> 仪器</label>
+            <label><input type="checkbox" name="category" value="试剂" onchange="updateReceivers()" /> 试剂</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>申请事项 / 数据需求</label>
+          <textarea id="applyItem" placeholder="例如：品牌上传、SKU更新、折扣同步"></textarea>
+        </div>
+
+        <div id="dataOnlyFields">
+        <div class="field">
+          <label>数据对接方式</label>
+          <select id="uploadType">
+            <option>IT接口对接</option>
+            <option>网站批量上传</option>
+            <option>邮件发送平台方上传</option>
+            <option>其他特殊方式</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>保密协议</label>
+          <select id="nda">
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>年度协议</label>
+          <select id="yearContract">
+            <option>是</option>
+            <option>否</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>平台费用说明</label>
+          <input id="fee" placeholder="如：年费5000元" />
+        </div>
+
+        <div class="field">
+          <label>品牌数量</label>
+          <input id="brandCount" />
+        </div>
+        </div>
+
+        <div id="platformFields">
+        <div class="field">
+          <label>项目负责人</label>
+          <input id="owner" />
+        </div>
+
+        <div class="field">
+          <label>联系方式</label>
+          <input id="phone" />
+        </div>
+
+        <div class="field">
+          <label>预计销量/销售额</label>
+          <input id="sales" />
+        </div>
+
+        <div class="field">
+          <label>投标截止时间</label>
+          <input id="deadline" type="date" />
+        </div>
+
+        <div class="field">
+          <label>邮寄信息</label>
+          <textarea id="postInfo" placeholder="收件人、联系电话、收件地址、邮寄时效要求"></textarea>
+        </div>
+        </div>
+
+        <div id="dataFields">
+        <div class="field">
+          <label>预计销量/销售额</label>
+          <input id="dataSales" placeholder="例如：100万/年" />
+        </div>
+
+        <div class="field">
+          <label>上传注意事项</label>
+          <textarea id="shipping"></textarea>
+        </div>
+        </div>
+
+      </div>
+
+      <div class="action-bar">
+        <button onclick="generateMail()">
+          生成邮件
+        </button>
+
+        <button onclick="copyMail()">
+          复制邮件内容
+        </button>
+
+        <button onclick="downloadMail()">
+          下载邮件 TXT
+        </button>
+      </div>
+
+      <div class="template" id="receiverPreview">
+收件人将根据品类自动生成。
+      </div>
+
+      <div class="mail-preview" id="mailPreview">
+请填写表单后生成邮件内容。
+      </div>
+    </div>
+
+  </div>
+
+  </div>
+
+  <div class="card">
+    <h2>数据对接要求</h2>
+
+    <div class="grid">
+      <div class="template">
+新增平台需提供：
+
+1. 网站链接、账号、密码
+2. 上传品牌及折扣
+3. 平台数据对接方式
+4. 保密协议
+5. 特殊注意事项
+      </div>
+
+      <div class="template">
+数据上传方式：
+
+• 网站批量上传
+• 邮件发送平台方上传
+• IT接口对接
+• 其他特殊方式
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let currentMail = '';
+
+function getSelectedCategories() {
+  return Array.from(document.querySelectorAll('input[name="category"]:checked'))
+    .map(item => item.value);
+}
+
+function updateReceivers() {
+  const categories = getSelectedCategories();
+
+  let receivers = [];
+  let needCC = false;
+
+  if (categories.includes('仪器')) {
+    receivers.push('仪器：楼兰兰 <lll@titansci.com>');
+    needCC = true;
+  }
+
+  if (categories.includes('耗材')) {
+    receivers.push('耗材：陈梅 <cm@titansci.com>');
+    needCC = true;
+  }
+
+  if (categories.includes('试剂')) {
+    receivers.push('试剂：穆艺璇、何锡令、赵远利、靳金萍');
+  }
+
+  let result = receivers.join('\n');
+
+  if (needCC) {
+    result += '\n\n统一抄送：wangm@titansci.com；jyj@titansci.com';
+  }
+
+  document.getElementById('receiverPreview').innerText = result || '当前未选择品类';
+}
+
+function switchFlowType() {
+  const type = document.getElementById('flowType').value;
+
+  const platformFields = document.getElementById('platformFields');
+  const dataFields = document.getElementById('dataFields');
+  const dataOnlyFields = document.getElementById('dataOnlyFields');
+
+  if (type === 'A') {
+    document.getElementById('applyItem').placeholder = '例如：CA申请、协议签署、费用申请';
+    platformFields.style.display = 'contents';
+    dataFields.style.display = 'none';
+    dataOnlyFields.style.display = 'none';
+  } else {
+    document.getElementById('applyItem').placeholder = '例如：品牌上传、SKU更新、折扣同步';
+    platformFields.style.display = 'none';
+    dataFields.style.display = 'contents';
+    dataOnlyFields.style.display = 'contents';
+  }
+}
+
+function getReceiverText() {
+  return document.getElementById('receiverPreview').innerText;
+}
+
+function generateMail() {
+  const flowType = document.getElementById('flowType').value;
+  const purpose = document.getElementById('purpose').value.trim();
+  const platformName = document.getElementById('platformName').value.trim();
+  const platformUrl = document.getElementById('platformUrl').value.trim();
+  const platformAccount = document.getElementById('platformAccount').value.trim();
+  const applyItem = document.getElementById('applyItem').value.trim();
+  const category = getSelectedCategories().join('、');
+  const uploadType = document.getElementById('uploadType').value;
+  const nda = document.getElementById('nda').value;
+  const yearContract = document.getElementById('yearContract').value;
+  const fee = document.getElementById('fee').value.trim();
+  const brandCount = document.getElementById('brandCount').value.trim();
+  const owner = document.getElementById('owner').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const sales = document.getElementById('sales').value.trim();
+  const deadline = document.getElementById('deadline').value.trim();
+  const postInfo = document.getElementById('postInfo').value.trim();
+  const shipping = document.getElementById('shipping').value.trim();
+  const dataSales = document.getElementById('dataSales').value.trim();
+  const receiverText = getReceiverText();
+
+  const line = (label, value) => value ? `${label}${value}
+` : '';
+
+  if (flowType === 'A') {
+    currentMail = `【流程类型】
+平台事务管理
+
+【收件规则】
+${receiverText}
+
+【申请用途】
+请简述业务背景：
+${purpose || ''}
+
+例如：
+• 为参与XX项目投标
+• 拓展XX渠道业务
+• 平台续费
+• 平台入驻
+
+一、【平台信息】
+`
+    + line('平台全称：', platformName)
+    + line('平台网址：', platformUrl)
+    + line('平台账号：', platformAccount || '待申请开通')
+    + `
+二、【申请事项】
+（删除不适用项）
+
+□ 材料办理
+授权委托书 / 资质证书 / 协议文本等
+
+□ 平台入驻
+新注册 / 信息变更
+
+□ 协议签署
+`
+    + line('协议名称：', applyItem)
+    + line('涉及金额：', fee)
+    + `
+□ CA申请/续费
+
+□ 费用申请
+年费 / 服务费 / CA费等
+`
+    + line('费用金额：', fee)
+    + `
+□ 其他事项
+请详细说明：
+
+三、【业务信息】
+`
+    + line('项目负责人：', owner)
+    + line('联系方式：', phone)
+    + line('预计销量/销售额：', sales)
+    + line('投标截止时间：', deadline)
+    + `最晚完成时间：
+
+四、【附件及盖章要求】
+□ 授权委托书（公章/法人签字/法人章）
+□ 营业执照副本（加盖公章）
+□ 平台协议（加盖公章）
+□ 其他附件：
+
+五、【邮寄信息】
+是否涉及原件邮寄：
+`
+    + (postInfo ? `□ 是
+${postInfo}` : '□ 否');
+  } else {
+    currentMail = `【流程类型】
+平台数据对接
+
+【收件规则】
+${receiverText}
+
+邮件正文
+`
+    + line('对接平台：', platformName)
+    + line('平台网址：', platformUrl)
+    + line('账号密码：', platformAccount)
+    + line('品类：', category)
+    + line('平台费用说明：', fee)
+    + line('保密协议：', nda)
+    + line('年度协议：', yearContract)
+    + line('和我司合作预计体量：', dataSales)
+    + line('平台数据对接方式：', uploadType)
+    + line('对接品牌数量：', brandCount)
+    + `
+数据需求：
+${applyItem || '请填写数据需求'}
+
+`
+    + `以下为品牌明细：
+序号	品类	品牌名称	对接折扣	是否保留特价
+1	耗材	Titan/泰坦	0.8	是
+
+`
+    + `上传注意事项：
+${shipping || '无'}
+`;
+  }
+
+  document.getElementById('mailPreview').innerText = currentMail;
+  updateReceivers();
+}
+
+function copyMail() {
+  const preview = document.getElementById('mailPreview');
+
+  const range = document.createRange();
+  range.selectNodeContents(preview);
+
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+
+  try {
+    const success = document.execCommand('copy');
+
+    if (success) {
+      alert('邮件内容已复制');
+    } else {
+      alert('请按 Ctrl+C 手动复制');
+    }
+  } catch (err) {
+    alert('请按 Ctrl+C 手动复制');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  switchFlowType();
+  updateReceivers();
+});
+
+function downloadMail() {
+  const blob = new Blob([currentMail], {
+    type: 'text/plain;charset=utf-8'
+  });
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '平台事务申请邮件.txt';
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
