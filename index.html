@@ -235,7 +235,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
   <div class="tabs">
     <button class="tab active" data-tab="cloud">云采通</button>
     <button class="tab" data-tab="jing">竞采星</button>
-    <button class="tab" data-tab="wanhua">万华</button>
+    <button class="tab" data-tab="wanhua">万华（标证通）</button>
   </div>
   <div id="cloud" class="tab-panel active card">
     <h3>云采通</h3>
@@ -245,10 +245,10 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
     </div>
     <table>
       <tr><th>事项</th><th>规则</th></tr>
-      <tr><td>在线报价</td><td>报价由销售提供，执行人不得自行修改；提交前核对价格、税费、运费、有效期和附件。</td></tr>
+      <tr><td>在线报价</td><td>报价由销售提供，执行人不得自行修改；提交前核对价格、商品和附件等。</td></tr>
       <tr><td>合同签署</td><td>涉及云采通合同签署的事项，统一在“报价与合同签署”台账中登记和跟进。</td></tr>
       <tr><td>月度检查</td><td>每月月初和月中检查费用及账户状态。</td></tr>
-      <tr><td>移动证书续费</td><td>每年12月固定办理，完成后登录测试。</td></tr>
+      <tr><td>CA证书续费</td><td>每年12月固定办理，完成后登录测试。</td></tr>
     </table>
   </div>
   <div id="jing" class="tab-panel card">
@@ -256,7 +256,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
     <p class="desc">每月约10日前后检查费用及账户状态；如需付款，执行人在合思发起，由杜伟玲完成付款。</p>
   </div>
   <div id="wanhua" class="tab-panel card">
-    <h3>万华</h3>
+    <h3>万华（标证通）</h3>
     <p class="desc">每年10月检查移动证书续费。必须先与销售确认下一年度是否继续使用平台，确认后再走合思付款和续费流程。</p>
   </div>
 </section>
@@ -288,13 +288,13 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 </section>
 
 <section id="hesi">
-  <div class="section-head"><div><h2>合思付款申请模板</h2><div class="desc">适用于平台年费、服务费、移动证书费、保证金等付款申请。</div></div></div>
+  <div class="section-head"><div><h2>合思付款申请模板</h2><div class="desc">适用于平台会员年费、标书费、服务费、CA证书等付款申请。</div></div></div>
   <div class="grid g2">
     <div class="card">
       <div class="form-grid">
         <div class="field"><label>平台名称</label><input id="h_platform" placeholder="平台全称"></div>
         <div class="field"><label>费用类型</label>
-          <select id="h_type"><option>年费</option><option>技术服务费</option><option>移动证书费</option><option>保证金</option><option>会员费</option><option>其他</option></select>
+          <select id="h_type"><option>年费</option><option>技术服务费</option><option>移动证书费</option><option>保证金（不涉及）</option><option>会员费</option><option>其他</option></select>
         </div>
         <div class="field"><label>申请金额</label><input id="h_amount" placeholder="人民币金额"></div>
         <div class="field"><label>付款期限</label><input id="h_deadline" type="date"></div>
@@ -367,7 +367,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 </section>
 </div>
 
-<div class="footer">DataBridgeFlow · 第三方平台运营管理 SOP · 最终版</div>
+<div class="footer">DataBridgeFlow · 第三方平台运营管理 SOP</div>
 </main>
 </div>
 
@@ -419,6 +419,7 @@ function generateHesi(){
 费用类型：${value('h_type')}
 申请金额：${value('h_amount')}
 付款期限：${value('h_deadline')}
+合思：申请金额需要分摊，根据销售区域
 
 二、收款信息
 收款单位：${value('h_payee')}
